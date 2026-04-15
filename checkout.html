@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Velora</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="index.html">Velora</a>
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-badge">🛒<span class="cart-count"></span></a>
+  </div>
+</nav>
+
+<div class="checkout-page">
+  <div class="container-sm">
+    <h1 style="font-family:var(--font-display);font-size:2.5rem;font-weight:300;margin-bottom:2rem">
+      Checkout
+    </h1>
+
+    <div class="checkout-grid">
+
+      <!-- Left: Form -->
+      <div class="checkout-form">
+
+        <!-- Shipping -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span class="step-num">1</span> Shipping Information
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input class="form-input" id="fn" placeholder="Isaac" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input class="form-input" id="ln" placeholder="Dev" />
+            </div>
+          </div>
+          <div class="form-row single">
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input class="form-input" id="email" type="email" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="form-row single">
+            <div class="form-group">
+              <label class="form-label">Street Address</label>
+              <input class="form-input" id="addr" placeholder="123 Fashion Street" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">City</label>
+              <input class="form-input" id="city" placeholder="London" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Postal Code</label>
+              <input class="form-input" id="zip" placeholder="SW1A 1AA" />
+            </div>
+          </div>
+          <div class="form-row single">
+            <div class="form-group">
+              <label class="form-label">Country</label>
+              <select class="form-select" id="country">
+                <option>United Kingdom</option>
+                <option>United States</option>
+                <option>France</option>
+                <option>Germany</option>
+                <option>Italy</option>
+                <option>Spain</option>
+                <option>Australia</option>
+                <option>Canada</option>
+                <option>Algeria</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shipping method -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span class="step-num">2</span> Delivery Method
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.75rem">
+            <label style="display:flex;align-items:center;gap:1rem;padding:1rem;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:border-color 0.2s" id="ship-opt-1" onclick="selectShipping('standard',this)">
+              <input type="radio" name="shipping" value="standard" checked style="accent-color:var(--gold)" />
+              <div style="flex:1">
+                <div style="font-size:0.8rem;font-weight:500">Standard Delivery</div>
+                <div style="font-size:0.72rem;color:var(--text-muted)">5–7 business days</div>
+              </div>
+              <span style="color:var(--gold);font-size:0.85rem">Free</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:1rem;padding:1rem;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:border-color 0.2s" id="ship-opt-2" onclick="selectShipping('express',this)">
+              <input type="radio" name="shipping" value="express" style="accent-color:var(--gold)" />
+              <div style="flex:1">
+                <div style="font-size:0.8rem;font-weight:500">Express Delivery</div>
+                <div style="font-size:0.72rem;color:var(--text-muted)">2–3 business days</div>
+              </div>
+              <span style="font-size:0.85rem">$9.99</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:1rem;padding:1rem;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:border-color 0.2s" id="ship-opt-3" onclick="selectShipping('next',this)">
+              <input type="radio" name="shipping" value="next" style="accent-color:var(--gold)" />
+              <div style="flex:1">
+                <div style="font-size:0.8rem;font-weight:500">Next-Day Delivery</div>
+                <div style="font-size:0.72rem;color:var(--text-muted)">Order by 3pm</div>
+              </div>
+              <span style="font-size:0.85rem">$19.99</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span class="step-num">3</span> Payment
+          </div>
+          <div class="payment-methods">
+            <div class="payment-method active" onclick="setPayment(this,'card')">💳 Card</div>
+            <div class="payment-method" onclick="setPayment(this,'paypal')">🅿️ PayPal</div>
+            <div class="payment-method" onclick="setPayment(this,'apple')">🍎 Apple Pay</div>
+          </div>
+          <div id="card-fields">
+            <div class="card-icons">
+              <div class="card-icon">VISA</div>
+              <div class="card-icon">MC</div>
+              <div class="card-icon">AMEX</div>
+            </div>
+            <div class="form-row single">
+              <div class="form-group">
+                <label class="form-label">Card Number</label>
+                <input class="form-input" id="card-num" placeholder="4242 4242 4242 4242"
+                  maxlength="19" oninput="formatCard(this)" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Expiry Date</label>
+                <input class="form-input" id="card-exp" placeholder="MM / YY"
+                  maxlength="7" oninput="formatExpiry(this)" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">CVC</label>
+                <input class="form-input" id="card-cvc" placeholder="•••" maxlength="4" />
+              </div>
+            </div>
+            <div class="form-row single">
+              <div class="form-group">
+                <label class="form-label">Name on Card</label>
+                <input class="form-input" id="card-name" placeholder="Isaac Dev" />
+              </div>
+            </div>
+          </div>
+          <div id="alt-payment" style="display:none;padding:2rem;text-align:center;color:var(--text-muted);font-size:0.85rem;border:1px dashed var(--border);border-radius:var(--radius)">
+            You'll be redirected to complete payment securely.
+          </div>
+          <div class="checkout-notice">🔒 Your payment information is encrypted and never stored.</div>
+        </div>
+
+        <!-- Place order -->
+        <div class="form-section">
+          <button class="btn btn-primary btn-full btn-lg" onclick="placeOrder()">
+            Place Order →
+          </button>
+          <div style="text-align:center;margin-top:1rem;font-size:0.75rem;color:var(--text-muted)">
+            By placing your order you agree to our <a href="#" style="color:var(--text-dim)">Terms of Service</a>
+          </div>
+        </div>
+
+      </div><!-- /checkout-form -->
+
+      <!-- Right: Summary -->
+      <div class="cart-summary" style="position:sticky;top:6rem">
+        <div class="summary-title">Order Summary</div>
+        <div id="checkout-items" style="margin-bottom:1rem"></div>
+        <div class="summary-row"><span>Subtotal</span><span id="co-sub">$0.00</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="co-ship">Free</span></div>
+        <div class="summary-row"><span>Tax (8%)</span><span id="co-tax">$0.00</span></div>
+        <div class="summary-total">
+          <span class="summary-total-label">Total</span>
+          <span class="summary-total-price" id="co-total">$0.00</span>
+        </div>
+      </div>
+
+    </div><!-- /checkout-grid -->
+  </div>
+</div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script>
+let shippingCost = 0;
+
+function renderSummary() {
+  const items = Cart.getItems();
+  const sub   = Cart.subtotal();
+  const tax   = sub * 0.08;
+  const total = sub + shippingCost + tax;
+
+  document.getElementById('checkout-items').innerHTML = items.map(i => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.82rem">
+      <span>${i.emoji||'🛍️'} ${i.name} ×${i.qty}</span>
+      <span style="color:var(--gold)">$${(i.price*i.qty).toFixed(2)}</span>
+    </div>`).join('');
+
+  document.getElementById('co-sub').textContent   = `$${sub.toFixed(2)}`;
+  document.getElementById('co-ship').textContent  = shippingCost ? `$${shippingCost.toFixed(2)}` : 'Free';
+  document.getElementById('co-tax').textContent   = `$${tax.toFixed(2)}`;
+  document.getElementById('co-total').textContent = `$${total.toFixed(2)}`;
+}
+
+window.selectShipping = (type, el) => {
+  document.querySelectorAll('[id^="ship-opt-"]').forEach(e => e.style.borderColor='var(--border)');
+  el.style.borderColor = 'var(--gold)';
+  shippingCost = type==='express' ? 9.99 : type==='next' ? 19.99 : 0;
+  renderSummary();
+};
+
+window.setPayment = (el, type) => {
+  document.querySelectorAll('.payment-method').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+  const isCard = type === 'card';
+  document.getElementById('card-fields').style.display = isCard ? 'block' : 'none';
+  document.getElementById('alt-payment').style.display = isCard ? 'none' : 'block';
+};
+
+window.formatCard = (el) => {
+  let v = el.value.replace(/\D/g,'').slice(0,16);
+  el.value = v.match(/.{1,4}/g)?.join(' ') || v;
+};
+window.formatExpiry = (el) => {
+  let v = el.value.replace(/\D/g,'').slice(0,4);
+  if (v.length >= 3) v = v.slice(0,2)+' / '+v.slice(2);
+  el.value = v;
+};
+
+window.placeOrder = () => {
+  const required = ['fn','ln','email','addr','city','zip'];
+  for (const id of required) {
+    if (!document.getElementById(id)?.value.trim()) {
+      document.getElementById(id).style.borderColor = 'var(--red)';
+      document.getElementById(id).focus();
+      return;
+    }
+  }
+  if (Cart.getItems().length === 0) {
+    alert('Your cart is empty!'); return;
+  }
+  Cart.clear();
+  location.href = 'success.html';
+};
+
+document.addEventListener('DOMContentLoaded', renderSummary);
+</script>
+</body>
+</html>

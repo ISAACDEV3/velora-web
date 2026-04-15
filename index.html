@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velora — Modern Fashion</title>
+  <meta name="description" content="Velora — A modern e-commerce platform focused on performance and user experience." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ── Navigation ────────────────────── -->
+<nav class="nav">
+  <a class="nav-logo" href="index.html">Velora</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="products.html">Shop</a></li>
+    <li><a href="products.html?cat=New">New In</a></li>
+    <li><a href="products.html?cat=Sale">Sale</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-badge" title="Cart">
+      🛒
+      <span class="cart-count"></span>
+    </a>
+  </div>
+  <div class="nav-hamburger" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── Hero ──────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="label">New Collection 2026</span>
+      </div>
+      <h1>
+        Dressed for
+        <em>Every Moment</em>
+      </h1>
+      <p class="hero-sub">
+        Curated fashion for the modern wardrobe. Timeless pieces crafted
+        with precision, built to last beyond the season.
+      </p>
+      <div class="hero-actions">
+        <a href="products.html" class="btn btn-primary btn-lg">Shop Collection</a>
+        <a href="products.html?cat=New" class="btn btn-outline btn-lg">New Arrivals</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-label">Products</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">98%</div>
+          <div class="hero-stat-label">Satisfaction</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">Free</div>
+          <div class="hero-stat-label">Returns</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image-wrap">
+    <div class="hero-image-frame">
+      <div class="hero-image-placeholder">
+        <span style="font-size:8rem;opacity:0.15">👗</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Categories ─────────────────────── -->
+<section style="padding-top:3rem">
+  <div class="container">
+    <div class="section-header">
+      <p class="label">Browse by category</p>
+      <h2 class="section-title">Shop the Range</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="categories-grid" id="categories-grid"></div>
+  </div>
+</section>
+
+<!-- ── Featured Products ──────────────── -->
+<section>
+  <div class="container">
+    <div class="section-header" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <div>
+        <p class="label">Handpicked for you</p>
+        <h2 class="section-title">Featured Pieces</h2>
+        <div class="divider"></div>
+      </div>
+      <a href="products.html" class="btn btn-outline">View All</a>
+    </div>
+    <div class="products-grid" id="featured-products"></div>
+  </div>
+</section>
+
+<!-- ── Promo Banner ───────────────────── -->
+<section style="padding:2rem 0">
+  <div class="container">
+    <div class="promo-banner">
+      <div>
+        <p class="promo-label">Limited time offer</p>
+        <h2 class="promo-title">Up to 40% Off<br>Selected Outerwear</h2>
+        <p class="promo-sub">Handpicked coats and jackets — while stocks last.</p>
+      </div>
+      <a href="products.html?badge=Sale" class="btn btn-primary btn-lg" style="flex-shrink:0">
+        Shop the Sale →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features Row ──────────────────── -->
+<section style="padding:2rem 0">
+  <div class="container">
+    <div class="features-row">
+      <div class="feature-item">
+        <span class="feature-icon">🚚</span>
+        <div>
+          <div class="feature-title">Free Delivery</div>
+          <div class="feature-desc">On all orders over $150 worldwide</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">↩️</span>
+        <div>
+          <div class="feature-title">Easy Returns</div>
+          <div class="feature-desc">30-day hassle-free return policy</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🔒</span>
+        <div>
+          <div class="feature-title">Secure Checkout</div>
+          <div class="feature-desc">SSL encrypted payment processing</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">💎</span>
+        <div>
+          <div class="feature-title">Premium Quality</div>
+          <div class="feature-desc">Ethically sourced, built to last</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Velora</div>
+        <p class="footer-brand-desc">Modern fashion for the discerning wardrobe. Designed with intention, built to last.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-links">
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="products.html?cat=New">New Arrivals</a></li>
+          <li><a href="products.html?badge=Sale">Sale</a></li>
+          <li><a href="products.html?cat=Outerwear">Outerwear</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Help</div>
+        <ul class="footer-links">
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Velora. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* Categories */
+  const cg = document.getElementById('categories-grid');
+  CATEGORIES.forEach(c => {
+    cg.innerHTML += `
+      <a href="products.html?cat=${encodeURIComponent(c.name)}" class="category-card animate-fade-up">
+        <div class="category-icon">${c.icon}</div>
+        <div class="category-name">${c.name}</div>
+      </a>`;
+  });
+
+  /* Featured products (first 4) */
+  const fp = document.getElementById('featured-products');
+  PRODUCTS.slice(0,4).forEach(p => {
+    fp.innerHTML += `
+      <div class="product-card animate-fade-up" onclick="location.href='product.html?id=${p.id}'">
+        <div class="product-img-wrap">
+          <div class="product-img-placeholder">${p.emoji}</div>
+          ${p.badge ? `<span class="product-badge ${p.badge==='Sale'?'sale':''}">${p.badge}</span>` : ''}
+          <div class="product-actions">
+            <button class="btn btn-primary btn-full" onclick="event.stopPropagation();Cart.addItem({id:'${p.id}',name:'${p.name}',price:${p.price},emoji:'${p.emoji}'})">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">${p.category}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-price-row">
+            <span class="product-price">${formatPrice(p.price)}</span>
+            ${p.oldPrice ? `<span class="product-price-old">${formatPrice(p.oldPrice)}</span>` : ''}
+          </div>
+          <div class="product-rating">
+            <span class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</span>
+            <span class="rating-count">(${p.reviews})</span>
+          </div>
+        </div>
+      </div>`;
+  });
+});
+</script>
+</body>
+</html>

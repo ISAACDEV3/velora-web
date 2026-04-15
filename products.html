@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — Velora</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="index.html">Velora</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html" class="active">Shop</a></li>
+    <li><a href="products.html?cat=New">New In</a></li>
+    <li><a href="products.html?cat=Sale">Sale</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-badge">🛒<span class="cart-count"></span></a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span id="breadcrumb-current">All Products</span>
+    </nav>
+    <h1 id="page-title">All Products</h1>
+  </div>
+</div>
+
+<div style="padding-bottom: 5rem;">
+  <div class="container">
+
+    <!-- Filter Bar -->
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" data-cat="All">All</button>
+      <button class="filter-btn" data-cat="Outerwear">Outerwear</button>
+      <button class="filter-btn" data-cat="Dresses">Dresses</button>
+      <button class="filter-btn" data-cat="Knitwear">Knitwear</button>
+      <button class="filter-btn" data-cat="Suits">Suits</button>
+      <button class="filter-btn" data-cat="Tops">Tops</button>
+      <button class="filter-btn" data-cat="Footwear">Footwear</button>
+      <button class="filter-btn" data-cat="Accessories">Accessories</button>
+      <span class="filter-count" id="filter-count"></span>
+      <select class="sort-select" id="sort-select">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+        <option value="newest">Newest</option>
+      </select>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="products-grid"></div>
+
+    <!-- Empty state -->
+    <div id="empty-state" style="display:none;text-align:center;padding:5rem 0;color:var(--text-muted);">
+      <div style="font-size:3rem;margin-bottom:1rem">🔍</div>
+      <h3 style="font-family:var(--font-display);font-weight:300;margin-bottom:0.5rem">No products found</h3>
+      <p>Try a different filter</p>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Velora. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script>
+let currentCat = 'All';
+let currentSort = 'default';
+
+function renderProducts() {
+  const grid  = document.getElementById('products-grid');
+  const empty = document.getElementById('empty-state');
+  let list = currentCat === 'All' ? [...PRODUCTS] : PRODUCTS.filter(p => p.category === currentCat);
+
+  /* sort */
+  if (currentSort === 'price-asc')  list.sort((a,b) => a.price - b.price);
+  if (currentSort === 'price-desc') list.sort((a,b) => b.price - a.price);
+  if (currentSort === 'rating')     list.sort((a,b) => b.rating - a.rating);
+
+  document.getElementById('filter-count').textContent = `${list.length} items`;
+
+  if (list.length === 0) {
+    grid.innerHTML = ''; empty.style.display = 'block'; return;
+  }
+  empty.style.display = 'none';
+
+  grid.innerHTML = list.map(p => `
+    <div class="product-card animate-fade-up" onclick="location.href='product.html?id=${p.id}'">
+      <div class="product-img-wrap">
+        <div class="product-img-placeholder">${p.emoji}</div>
+        ${p.badge ? `<span class="product-badge ${p.badge==='Sale'?'sale':''}">${p.badge}</span>` : ''}
+        <div class="product-actions">
+          <button class="btn btn-primary btn-full" onclick="event.stopPropagation();Cart.addItem({id:'${p.id}',name:'${p.name}',price:${p.price},emoji:'${p.emoji}'})">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-price-row">
+          <span class="product-price">$${p.price.toFixed(2)}</span>
+          ${p.oldPrice ? `<span class="product-price-old">$${p.oldPrice.toFixed(2)}</span>` : ''}
+        </div>
+        <div class="product-rating">
+          <span class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</span>
+          <span class="rating-count">(${p.reviews})</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  /* URL params */
+  const params = new URLSearchParams(location.search);
+  const catParam = params.get('cat');
+  if (catParam) {
+    currentCat = catParam;
+    document.getElementById('page-title').textContent = catParam;
+    document.getElementById('breadcrumb-current').textContent = catParam;
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.cat === catParam);
+    });
+  }
+
+  /* Filter clicks */
+  document.getElementById('filter-bar').addEventListener('click', e => {
+    if (!e.target.classList.contains('filter-btn')) return;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    currentCat = e.target.dataset.cat;
+    renderProducts();
+  });
+
+  /* Sort */
+  document.getElementById('sort-select').addEventListener('change', e => {
+    currentSort = e.target.value;
+    renderProducts();
+  });
+
+  renderProducts();
+});
+</script>
+</body>
+</html>

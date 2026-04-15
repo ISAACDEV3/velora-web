@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart — Velora</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="index.html">Velora</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Shop</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-badge">🛒<span class="cart-count"></span></a>
+  </div>
+</nav>
+
+<div class="cart-page">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a><span>/</span>
+      <a href="products.html">Shop</a><span>/</span>
+      <span>Cart</span>
+    </nav>
+    <h1 style="font-family:var(--font-display);font-size:2.5rem;font-weight:300;margin-bottom:2rem">
+      Your Cart
+    </h1>
+
+    <!-- Empty state -->
+    <div id="cart-empty" class="cart-empty" style="display:none">
+      <div class="cart-empty-icon">🛒</div>
+      <h3>Your cart is empty</h3>
+      <p>Add some items to get started</p>
+      <a href="products.html" class="btn btn-primary">Browse Products</a>
+    </div>
+
+    <!-- Cart contents -->
+    <div class="cart-grid" id="cart-filled" style="display:none">
+      <div>
+        <!-- Items header -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+          <span style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted)" id="item-count"></span>
+          <button class="btn btn-ghost" style="font-size:0.7rem" onclick="clearCart()">Clear All</button>
+        </div>
+        <div id="cart-items-list"></div>
+      </div>
+
+      <!-- Summary sidebar -->
+      <div class="cart-summary">
+        <div class="summary-title">Order Summary</div>
+
+        <div class="summary-row">
+          <span>Subtotal</span><span id="sum-subtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span><span id="sum-shipping">Free</span>
+        </div>
+        <div class="summary-row">
+          <span>Tax (8%)</span><span id="sum-tax">$0.00</span>
+        </div>
+
+        <!-- Promo code -->
+        <div class="promo-input-row">
+          <input class="promo-input" id="promo-input" placeholder="Promo code" />
+          <button class="btn btn-outline" onclick="applyPromo()" style="padding:0.65rem 1rem;font-size:0.7rem">Apply</button>
+        </div>
+        <div id="promo-msg" style="font-size:0.75rem;margin:-0.5rem 0 1rem;display:none"></div>
+
+        <div class="summary-total">
+          <span class="summary-total-label">Total</span>
+          <span class="summary-total-price" id="sum-total">$0.00</span>
+        </div>
+
+        <a href="checkout.html" class="btn btn-primary btn-full btn-lg" style="margin-top:1rem">
+          Proceed to Checkout →
+        </a>
+        <a href="products.html" class="btn btn-ghost btn-full" style="margin-top:0.5rem;justify-content:center">
+          Continue Shopping
+        </a>
+
+        <!-- Trust badges -->
+        <div style="display:flex;justify-content:center;gap:1.5rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border)">
+          <div style="text-align:center;font-size:0.65rem;color:var(--text-muted)">🔒<br>Secure</div>
+          <div style="text-align:center;font-size:0.65rem;color:var(--text-muted)">🚚<br>Free Ship</div>
+          <div style="text-align:center;font-size:0.65rem;color:var(--text-muted)">↩️<br>30 Days</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Velora. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script>
+let promoDiscount = 0;
+
+function renderCart() {
+  const items  = Cart.getItems();
+  const empty  = document.getElementById('cart-empty');
+  const filled = document.getElementById('cart-filled');
+
+  if (items.length === 0) {
+    empty.style.display  = 'block';
+    filled.style.display = 'none';
+    return;
+  }
+  empty.style.display  = 'none';
+  filled.style.display = 'grid';
+
+  document.getElementById('item-count').textContent =
+    `${items.reduce((s,i)=>s+i.qty,0)} item(s)`;
+
+  /* Items list */
+  document.getElementById('cart-items-list').innerHTML = items.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-img">${item.emoji || '🛍️'}</div>
+      <div>
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-variant">
+          ${item.size ? `Size: ${item.size}` : ''}
+          ${item.size && item.color !== undefined ? ' · ' : ''}
+          ${item.color !== undefined ? `Colour ${parseInt(item.color)+1}` : ''}
+        </div>
+        <div class="cart-item-price">$${(parseFloat(item.price)*item.qty).toFixed(2)}</div>
+      </div>
+      <div class="cart-item-actions">
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty('${item.id}','${item.size||''}',${item.color||0},${item.qty-1})">−</button>
+          <input type="number" class="qty-input" value="${item.qty}" min="1"
+            onchange="changeQty('${item.id}','${item.size||''}',${item.color||0},parseInt(this.value)||1)" style="width:44px"/>
+          <button class="qty-btn" onclick="changeQty('${item.id}','${item.size||''}',${item.color||0},${item.qty+1})">+</button>
+        </div>
+        <button class="btn btn-danger" onclick="removeItem('${item.id}','${item.size||''}',${item.color||0})">✕</button>
+      </div>
+    </div>`).join('');
+
+  /* Summary */
+  const sub      = Cart.subtotal();
+  const shipping = sub >= 150 ? 0 : 12.99;
+  const tax      = sub * 0.08;
+  const total    = sub + shipping + tax - promoDiscount;
+
+  document.getElementById('sum-subtotal').textContent = `$${sub.toFixed(2)}`;
+  document.getElementById('sum-shipping').textContent = shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`;
+  document.getElementById('sum-tax').textContent      = `$${tax.toFixed(2)}`;
+  document.getElementById('sum-total').textContent    = `$${Math.max(0,total).toFixed(2)}`;
+}
+
+window.changeQty   = (id,sz,col,q) => { Cart.updateQty(id,sz,col.toString(),q); renderCart(); };
+window.removeItem  = (id,sz,col)   => { Cart.removeItem(id,sz,col.toString()); renderCart(); };
+window.clearCart   = ()            => { if(confirm('Remove all items?')){ Cart.clear(); renderCart(); }};
+
+window.applyPromo  = () => {
+  const code = document.getElementById('promo-input').value.trim().toUpperCase();
+  const msg  = document.getElementById('promo-msg');
+  const CODES = { 'VELORA10': 0.10, 'SAVE20': 0.20, 'WELCOME15': 0.15 };
+  msg.style.display = 'block';
+  if (CODES[code]) {
+    promoDiscount = Cart.subtotal() * CODES[code];
+    msg.style.color = 'var(--green)';
+    msg.textContent = `✓ Code applied — ${Math.round(CODES[code]*100)}% discount`;
+  } else {
+    promoDiscount = 0;
+    msg.style.color = 'var(--red)';
+    msg.textContent = '✗ Invalid promo code';
+  }
+  renderCart();
+};
+
+document.addEventListener('DOMContentLoaded', renderCart);
+</script>
+</body>
+</html>
